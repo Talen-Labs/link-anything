@@ -1,0 +1,4 @@
+interface:
+  display_name: "Link Anything"
+  short_description: "Connect any platform with guided setup"
+  default_prompt: "Use $link-anything to help me connect a platform to Codex."
