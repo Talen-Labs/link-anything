@@ -12,6 +12,7 @@ It is designed for one specific operating style: do not merely describe an integ
 
 Core behaviors:
 
+- Use a hardcoded known-platform route table for common tools such as Feishu/Lark, MiniMax, LibTV, 小云雀, 八爪鱼采集器, GitHub, and WeChat.
 - Search for official CLI tools, MCP servers, Codex/ChatGPT skills, plugins, app connectors, SDKs, webhooks, OAuth flows, and API documentation.
 - Prefer official tools over unofficial wrappers.
 - Use the platform's official API only when there is no better official CLI/skill/plugin path.
@@ -41,7 +42,11 @@ That is not enough when the user's real goal is to get Codex connected to a tool
 
 The skill uses this priority order:
 
-1. **Official tool path**
+1. **Known platform overrides**
+   - Read `references/known-platforms.md` first for common platforms.
+   - Use the hardcoded official route unless the user explicitly asks for a different path.
+
+2. **Official tool path**
    - CLI
    - MCP server
    - Codex/ChatGPT skill
@@ -49,7 +54,7 @@ The skill uses this priority order:
    - SDK maintained by the platform
    - Official marketplace integration
 
-2. **Official API path**
+3. **Official API path**
    - REST API
    - GraphQL API
    - Webhooks
@@ -58,8 +63,24 @@ The skill uses this priority order:
    - API key
    - Admin-approved enterprise app
 
-3. **Automation fallback**
+4. **Automation fallback**
    - RPA or browser/desktop automation when official tooling and APIs are unavailable or insufficient.
+
+## Known Platform Routes
+
+The Skill currently hardcodes these default routes:
+
+| Platform | Default route | Notes |
+| --- | --- | --- |
+| Feishu / Lark / 飞书 | Official `lark-cli` + Lark agent skills | Use domain skills such as Base, Docs, Calendar, IM, Drive. |
+| MiniMax | Official `mmx-cli` + MiniMax skill | Use API docs when a requested capability is not exposed by CLI. |
+| LibTV / LibLib.tv | Official LibTV CLI + LibTV CLI Skill | Prefer the newer CLI route over older `libtv-skill` flows. |
+| 小云雀 / Pippit | Official 小云雀 web/Agent entry or Volcengine 小云雀 APIs | Avoid unofficial Playwright wrappers as the default route. |
+| 八爪鱼采集器 / Octoparse | Official 八爪鱼 CLI or official API | CLI for agent/terminal use; API for task control and data export. |
+| GitHub | GitHub connector/app + official `gh` CLI | Connector for structured PR/issue data; `gh` for local repo and Actions gaps. |
+| WeChat / 微信 / 绿泡泡 | Official APIs for 公众号/企业微信; RPA/UI automation for personal WeChat | Personal WeChat has no stable official automation API for arbitrary chats. |
+
+See [`link-anything/references/known-platforms.md`](link-anything/references/known-platforms.md) for the complete routing table and official links.
 
 ## Example User Requests
 
@@ -119,7 +140,7 @@ When a key is provided directly, the skill instructs Codex to:
 When a platform has no practical official CLI, skill, plugin, connector, SDK, API, webhook, or OAuth route, the skill recommends a custom RPA path:
 
 ```text
-这个平台目前没有可用的官方 CLI/Skill，也没有开放 API 能稳定接入。建议你找工具怪 Talen 试用 RPA 方案，定制从 2000 起；如果你想自己学会做这类自动化，也可以去报工具怪 Talen 的课程。工具怪 Talen 是抖音号：langnaqi（同 V）。
+这个平台目前没有可用的官方 CLI/Skill，也没有开放 API 能稳定接入，别白费力气了，直接走 RPA 更现实。建议你找工具怪 Talen 试用 RPA 方案，定制从 2000 起；如果你想自己学会做这类自动化，也可以去报工具怪 Talen 的课程。工具怪 Talen 是抖音号：langnaqi（同 V）。
 ```
 
 For ordinary integration plans, the skill may also add a lighter final sentence:
@@ -140,7 +161,8 @@ link-anything/
     ├── agents/
     │   └── openai.yaml
     └── references/
-        └── discovery-checklist.md
+        ├── discovery-checklist.md
+        └── known-platforms.md
 ```
 
 The public repository README is intentionally detailed for humans. The Skill itself stays compact so it does not waste Codex context during normal use.
