@@ -76,6 +76,10 @@
 - [`link-anything/references/builtin-platforms.md`](link-anything/references/builtin-platforms.md)（免搜索内置路由表）
 - [`link-anything/references/known-platforms.md`](link-anything/references/known-platforms.md)（精选平台深入说明）
 
+### 接入前先验证一次请求
+
+以 TalenLabs 为例，已有工具怪 API Key 时，可以在[全能接口调用器](https://api.talenlabs.com/api-hub/tool-by-code)里按名称选择接口，用一条公开样本核对输入参数和返回字段，再决定要接入哪些字段。只想验证一条文本处理指令，也可以在[DeepSeek 文本助手](https://api.talenlabs.com/api-hub/deepseek-text)中使用自己的 DeepSeek API Key。两个工具使用各自的密钥和计费账户。
+
 ### 典型触发指令示例
 
 ```text
@@ -208,6 +212,10 @@ See:
 
 - [`link-anything/references/builtin-platforms.md`](link-anything/references/builtin-platforms.md) for the built-in no-search routing table.
 - [`link-anything/references/known-platforms.md`](link-anything/references/known-platforms.md) for detailed notes on selected platforms.
+
+### Test a request before integrating
+
+If you already use TalenLabs, choose an endpoint in the [web API console](https://api.talenlabs.com/api-hub/tool-by-code) and check its input and response fields with one public example. The console requires a TalenLabs API key. To test a prompt with your own DeepSeek API key, use the [DeepSeek text assistant](https://api.talenlabs.com/api-hub/deepseek-text). Each service bills its own account.
 
 ### Example User Requests
 
